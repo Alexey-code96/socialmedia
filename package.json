@@ -1,0 +1,29 @@
+{
+  "name": "socialmedia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Social network similar to Telegram/VK with profiles, channels and groups",
+  "scripts": {
+    "server": "node server/index.js",
+    "client": "cd client && npm run dev",
+    "dev": "concurrently -k \"npm run server\" \"npm run client:wait\"",
+    "client:wait": "wait-on tcp:3001 && npm run client",
+    "build": "cd client && npm run build",
+    "db:init": "node server/scripts/initDb.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "socket.io": "^4.8.1",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "wait-on": "^8.0.1"
+  }
+}
