@@ -1,0 +1,88 @@
+{
+  "common": {
+    "loading": "Загрузка...",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "create": "Создать",
+    "search": "Поиск",
+    "send": "Отправить",
+    "notifications": "Уведомления",
+    "muted": "Без звука",
+    "language": "Язык"
+  },
+  "auth": {
+    "login": "Войти",
+    "register": "Регистрация",
+    "logout": "Выйти",
+    "username": "Имя пользователя",
+    "email": "Email",
+    "password": "Пароль",
+    "displayName": "Отображаемое имя",
+    "confirmPassword": "Подтвердите пароль",
+    "forgotPassword": "Забыли пароль?",
+    "alreadyHaveAccount": "Уже есть аккаунт?",
+    "dontHaveAccount": "Нет аккаунта?",
+    "loginRequired": "Требуется вход",
+    "invalidCredentials": "Неверные учетные данные",
+    "registrationFailed": "Регистрация не удалась. Попробуйте снова.",
+    "usernameOrEmailTaken": "Имя пользователя или email уже заняты"
+  },
+  "navigation": {
+    "channels": "Каналы",
+    "groups": "Группы",
+    "chats": "Чаты",
+    "profile": "Профиль",
+    "settings": "Настройки"
+  },
+  "channels": {
+    "title": "Каналы",
+    "createChannel": "Создать канал",
+    "myChannels": "Мои каналы",
+    "discover": "Открыть",
+    "channelName": "Название канала",
+    "description": "Описание",
+    "descriptionOptional": "Описание (необязательно)",
+    "subscribe": "Подписаться",
+    "open": "Открыть",
+    "noChannels": "У вас пока нет каналов.",
+    "noChannelsCreate": "Создайте один или откройте публичные каналы.",
+    "noPublicChannels": "Больше нет публичных каналов для открытия.",
+    "findChannel": "Найти канал по названию",
+    "searchPlaceholder": "Введите название канала для поиска...",
+    "searchResults": "Результаты поиска"
+  },
+  "groups": {
+    "title": "Группы",
+    "createGroup": "Создать группу",
+    "groupName": "Название группы",
+    "noGroups": "У вас пока нет групп.",
+    "noGroupsCreate": "Создайте группу и добавьте участников по имени пользователя."
+  },
+  "chats": {
+    "title": "Сообщения",
+    "subtitle": "Найдите людей по имени пользователя и общайтесь с ними приватно.",
+    "searchByUsername": "Поиск по имени пользователя",
+    "searchPlaceholder": "Введите имя пользователя для поиска и сообщения",
+    "message": "Сообщение",
+    "foundUsers": "Найденные пользователи",
+    "recentChats": "Последние чаты",
+    "noConversations": "Пока нет разговоров.",
+    "noConversationsSearch": "Найдите пользователя по имени пользователя выше и нажмите \"Сообщение\", чтобы начать чат.",
+    "noMessagesYet": "Сообщений пока нет"
+  },
+  "profile": {
+    "title": "Профиль",
+    "editProfile": "Редактировать профиль",
+    "bio": "О себе",
+    "bioOptional": "О себе (необязательно)",
+    "avatar": "Аватар",
+    "changeAvatar": "Изменить аватар",
+    "joined": "Присоединился"
+  },
+  "notifications": {
+    "enableNotifications": "Включить уведомления",
+    "disableNotifications": "Отключить уведомления"
+  }
+}

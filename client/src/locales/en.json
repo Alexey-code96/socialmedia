@@ -1,0 +1,88 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "send": "Send",
+    "notifications": "Notifications",
+    "muted": "Muted",
+    "language": "Language"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Display Name",
+    "confirmPassword": "Confirm Password",
+    "forgotPassword": "Forgot Password?",
+    "alreadyHaveAccount": "Already have an account?",
+    "dontHaveAccount": "Don't have an account?",
+    "loginRequired": "Login required",
+    "invalidCredentials": "Invalid credentials",
+    "registrationFailed": "Registration failed. Try again.",
+    "usernameOrEmailTaken": "Username or email already taken"
+  },
+  "navigation": {
+    "channels": "Channels",
+    "groups": "Groups",
+    "chats": "Chats",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "channels": {
+    "title": "Channels",
+    "createChannel": "Create channel",
+    "myChannels": "My channels",
+    "discover": "Discover",
+    "channelName": "Channel name",
+    "description": "Description",
+    "descriptionOptional": "Description (optional)",
+    "subscribe": "Subscribe",
+    "open": "Open",
+    "noChannels": "You have no channels yet.",
+    "noChannelsCreate": "Create one or discover public channels.",
+    "noPublicChannels": "No more public channels to discover.",
+    "findChannel": "Find channel by name",
+    "searchPlaceholder": "Enter channel name to search...",
+    "searchResults": "Search results"
+  },
+  "groups": {
+    "title": "Groups",
+    "createGroup": "Create group",
+    "groupName": "Group name",
+    "noGroups": "You have no groups yet.",
+    "noGroupsCreate": "Create a group and add members by username."
+  },
+  "chats": {
+    "title": "Messages",
+    "subtitle": "Find people by username and chat with them privately.",
+    "searchByUsername": "Search by username",
+    "searchPlaceholder": "Enter username to find and message",
+    "message": "Message",
+    "foundUsers": "Found users",
+    "recentChats": "Recent chats",
+    "noConversations": "No conversations yet.",
+    "noConversationsSearch": "Search for a user by username above and tap \"Message\" to start a chat.",
+    "noMessagesYet": "No messages yet"
+  },
+  "profile": {
+    "title": "Profile",
+    "editProfile": "Edit Profile",
+    "bio": "Bio",
+    "bioOptional": "Bio (optional)",
+    "avatar": "Avatar",
+    "changeAvatar": "Change Avatar",
+    "joined": "Joined"
+  },
+  "notifications": {
+    "enableNotifications": "Enable notifications",
+    "disableNotifications": "Disable notifications"
+  }
+}

@@ -1,11 +1,14 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
+import { LanguageProvider } from './context/LanguageContext';
 import Layout from './components/Layout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Profile from './pages/Profile';
 import ProfileEdit from './pages/ProfileEdit';
+import UserProfile from './pages/UserProfile';
+import Blacklist from './pages/Blacklist';
 import Chats from './pages/Chats';
 import ChatView from './pages/ChatView';
 import Channels from './pages/Channels';
@@ -27,7 +30,7 @@ function PublicOnly({ children }) {
   return children;
 }
 
-export default function App() {
+function App() {
   return (
     <Routes>
       <Route path="/login" element={<PublicOnly><Login /></PublicOnly>} />
@@ -36,6 +39,8 @@ export default function App() {
         <Route index element={<Navigate to="/channels" replace />} />
         <Route path="profile" element={<Profile />} />
         <Route path="profile/edit" element={<ProfileEdit />} />
+        <Route path="users/:username" element={<UserProfile />} />
+        <Route path="blacklist" element={<Blacklist />} />
         <Route path="chats" element={<Chats />} />
         <Route path="chats/:id" element={<ChatView />} />
         <Route path="channels" element={<Channels />} />
@@ -45,5 +50,13 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+  );
+}
+
+export default function AppWithLanguage() {
+  return (
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   );
 }

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import ThemeToggle from './ThemeToggle';
 
 export default function Layout() {
   const { user, logout } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -22,16 +24,19 @@ export default function Layout() {
         </div>
         <nav className="sidebar-nav">
           <NavLink to="/profile" onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>
-            <span>Profile</span>
+            <span>{t('navigation.profile')}</span>
           </NavLink>
           <NavLink to="/chats" onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>
-            <span>Messages</span>
+            <span>{t('navigation.chats')}</span>
           </NavLink>
           <NavLink to="/channels" onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>
-            <span>Channels</span>
+            <span>{t('navigation.channels')}</span>
           </NavLink>
           <NavLink to="/groups" onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>
-            <span>Groups</span>
+            <span>{t('navigation.groups')}</span>
+          </NavLink>
+          <NavLink to="/blacklist" onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'active' : ''}>
+            <span>🚫 Blacklist</span>
           </NavLink>
         </nav>
         <div style={{ padding: '0.5rem 1rem', borderTop: '1px solid var(--border)' }}>
@@ -51,7 +56,7 @@ export default function Layout() {
             </div>
           </div>
           <button type="button" className="btn btn-ghost" style={{ width: '100%' }} onClick={handleLogout}>
-            Log out
+            {t('auth.logout')}
           </button>
         </div>
       </aside>

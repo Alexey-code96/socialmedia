@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
+import NotificationToggle from '../components/NotificationToggle';
 
 export default function Channels() {
   const [myChannels, setMyChannels] = useState([]);
@@ -161,6 +162,7 @@ export default function Channels() {
                     <div style={{ fontWeight: 600 }}>{c.name}</div>
                     {c.description && <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{c.description}</div>}
                   </div>
+                  <NotificationToggle targetType="channel" targetId={c.id} />
                 </Link>
               </li>
             ))}

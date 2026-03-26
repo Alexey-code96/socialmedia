@@ -2,9 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
+import BlacklistButton from '../components/BlacklistButton';
+import OnlineStatus from '../components/OnlineStatus';
 
 export default function Chats() {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [conversations, setConversations] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -95,19 +99,25 @@ export default function Chats() {
               }}
             >
               {u.avatar_url ? (
-                <img src={u.avatar_url} alt="" className="avatar" />
+                <img src={u.avatar_url} alt="" className="avatar" style={{ position: 'relative' }} />
               ) : (
-                <div className="avatar" style={{ background: 'var(--accent)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600 }}>
+                <div className="avatar" style={{ background: 'var(--accent)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, position: 'relative' }}>
                   {(u.display_name || u.username || '?')[0].toUpperCase()}
+                  <OnlineStatus isOnline={u.is_online} lastSeen={u.last_seen} />
                 </div>
               )}
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 600 }}>{u.display_name || u.username}</div>
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>@{u.username}</div>
+                <Link to={`/users/${u.username}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                  <div style={{ fontWeight: 600 }}>{u.display_name || u.username}</div>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>@{u.username}</div>
+                </Link>
               </div>
-              <button type="button" className="btn btn-primary" onClick={() => startChat(u.id)}>
-                Message
-              </button>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button type="button" className="btn btn-primary" onClick={() => startChat(u.id)}>
+                  {t('chats.message')}
+                </button>
+                <BlacklistButton userId={u.id} />
+              </div>
             </div>
           ))}
         </div>
@@ -131,16 +141,20 @@ export default function Chats() {
                 style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1rem', textDecoration: 'none', color: 'inherit' }}
               >
                 {conv.other_user?.avatar_url ? (
-                  <img src={conv.other_user.avatar_url} alt="" className="avatar" />
+                  <img src={conv.other_user.avatar_url} alt="" className="avatar" style={{ position: 'relative' }} />
                 ) : (
-                  <div className="avatar" style={{ background: 'var(--accent)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600 }}>
+                  <div className="avatar" style={{ background: 'var(--accent)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, position: 'relative' }}>
                     {(displayName(conv.other_user))[0].toUpperCase()}
+                    <OnlineStatus isOnline={conv.other_user?.is_online} lastSeen={conv.other_user?.last_seen} />
                   </div>
                 )}
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontWeight: 600 }}>{displayName(conv.other_user)}</div>
+                  <Link to={`/users/${conv.other_user?.username}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <div style={{ fontWeight: 600 }}>{displayName(conv.other_user)}</div>
+                  </Link>
                   <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{lastPreview(conv)}</div>
                 </div>
+                <BlacklistButton userId={conv.other_user?.id} />
               </Link>
             </li>
           ))}

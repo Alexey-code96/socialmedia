@@ -27,7 +27,11 @@ router.post('/', (req, res) => {
 
 router.get('/', (req, res) => {
   const list = db.prepare(`
-    SELECT g.*, gm.role
+    SELECT g.*, gm.role,
+           (SELECT COUNT(*) FROM group_members WHERE group_id = g.id) as member_count,
+           (SELECT COUNT(*) FROM online_users ou 
+            JOIN group_members gm2 ON ou.user_id = gm2.user_id 
+            WHERE gm2.group_id = g.id) as online_count
     FROM groups g
     JOIN group_members gm ON gm.group_id = g.id AND gm.user_id = ?
     ORDER BY g.name
@@ -53,7 +57,7 @@ router.get('/:id/members', (req, res) => {
   const myMember = db.prepare('SELECT 1 FROM group_members WHERE group_id = ? AND user_id = ?').get(req.params.id, req.user.id);
   if (!myMember) return res.status(403).json({ error: 'Not a member' });
   const members = db.prepare(`
-    SELECT u.id, u.username, u.display_name, u.avatar_url, gm.role, gm.joined_at
+    SELECT u.id, u.username, u.display_name, u.avatar_url, u.is_online, u.last_seen, gm.role, gm.joined_at
     FROM group_members gm
     JOIN users u ON u.id = gm.user_id
     WHERE gm.group_id = ?

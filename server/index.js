@@ -11,6 +11,8 @@ const channelsRoutes = require('./routes/channels');
 const groupsRoutes = require('./routes/groups');
 const conversationsRoutes = require('./routes/conversations');
 const messagesRoutes = require('./routes/messages');
+const notificationsRoutes = require('./routes/notifications');
+const blacklistRoutes = require('./routes/blacklist');
 const { initDb } = require('./db');
 const { setupSocket } = require('./socket');
 
@@ -35,6 +37,8 @@ app.use('/api/channels', channelsRoutes);
 app.use('/api/groups', groupsRoutes);
 app.use('/api/conversations', conversationsRoutes);
 app.use('/api/messages', messagesRoutes);
+app.use('/api/notifications', notificationsRoutes);
+app.use('/api/blacklist', blacklistRoutes);
 
 setupSocket(io);
 

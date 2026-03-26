@@ -25,6 +25,9 @@ function initDb() {
       display_name TEXT,
       bio TEXT,
       avatar_url TEXT,
+      language TEXT DEFAULT 'en',
+      is_online INTEGER DEFAULT 0,
+      last_seen TEXT,
       created_at TEXT DEFAULT (datetime('now'))
     );
 
@@ -92,6 +95,36 @@ function initDb() {
     CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
     CREATE INDEX IF NOT EXISTS idx_conversation_participants_user ON conversation_participants(user_id);
     CREATE INDEX IF NOT EXISTS idx_channels_name ON channels(name);
+
+    CREATE TABLE IF NOT EXISTS notification_settings (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      target_type TEXT NOT NULL,
+      target_id TEXT NOT NULL,
+      muted INTEGER DEFAULT 0,
+      created_at TEXT DEFAULT (datetime('now')),
+      updated_at TEXT DEFAULT (datetime('now')),
+      PRIMARY KEY (user_id, target_type, target_id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_notification_settings_user ON notification_settings(user_id);
+
+    CREATE TABLE IF NOT EXISTS blacklist (
+      blocker_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      blocked_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      created_at TEXT DEFAULT (datetime('now')),
+      PRIMARY KEY (blocker_id, blocked_id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_blacklist_blocker ON blacklist(blocker_id);
+    CREATE INDEX IF NOT EXISTS idx_blacklist_blocked ON blacklist(blocked_id);
+
+    CREATE TABLE IF NOT EXISTS online_users (
+      user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      socket_id TEXT,
+      last_activity TEXT DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_online_users_activity ON online_users(last_activity);
   `);
 }
 

@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client';
+import { useLanguage } from '../context/LanguageContext';
+import OnlineStatus from '../components/OnlineStatus';
+import NotificationToggle from '../components/NotificationToggle';
 
 export default function Groups() {
+  const { t } = useLanguage();
   const [groups, setGroups] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showCreate, setShowCreate] = useState(false);
@@ -84,7 +88,11 @@ export default function Groups() {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontWeight: 600 }}>{g.name}</div>
                   {g.description && <div style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>{g.description}</div>}
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+                    👥 {g.member_count || 0} members • 🟢 {g.online_count || 0} online
+                  </div>
                 </div>
+                <NotificationToggle targetType="group" targetId={g.id} />
               </Link>
             </li>
           ))}

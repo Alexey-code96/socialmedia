@@ -75,7 +75,20 @@ function canReadDm(conversationId, userId) {
 }
 
 function canSendDm(conversationId, userId) {
-  return canReadDm(conversationId, userId);
+  if (!canReadDm(conversationId, userId)) return false;
+  
+  // Check if user is blocked by any participant
+  const participants = db.prepare(`
+    SELECT user_id FROM conversation_participants 
+    WHERE conversation_id = ? AND user_id != ?
+  `).all(conversationId, userId);
+  
+  for (const participant of participants) {
+    const isBlocked = db.prepare('SELECT 1 FROM blacklist WHERE blocker_id = ? AND blocked_id = ?').get(participant.user_id, userId);
+    if (isBlocked) return false;
+  }
+  
+  return true;
 }
 
 router.get('/:chatType/:chatId', (req, res) => {

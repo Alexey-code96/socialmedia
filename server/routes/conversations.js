@@ -22,7 +22,7 @@ router.get('/', (req, res) => {
 
   const withDetails = list.map((row) => {
     const other = row.other_user_id
-      ? db.prepare('SELECT id, username, display_name, avatar_url FROM users WHERE id = ?').get(row.other_user_id)
+      ? db.prepare('SELECT id, username, display_name, avatar_url, is_online, last_seen FROM users WHERE id = ?').get(row.other_user_id)
       : null;
     const lastMsg = db.prepare(`
       SELECT id, content, created_at, sender_id
@@ -56,7 +56,7 @@ router.post('/dm', (req, res) => {
 
   if (existing) {
     const conv = db.prepare('SELECT * FROM conversations WHERE id = ?').get(existing.id);
-    const otherUser = db.prepare('SELECT id, username, display_name, avatar_url FROM users WHERE id = ?').get(userId);
+    const otherUser = db.prepare('SELECT id, username, display_name, avatar_url, is_online, last_seen FROM users WHERE id = ?').get(userId);
     return res.json({ conversation: conv, other_user: otherUser });
   }
 
@@ -65,7 +65,7 @@ router.post('/dm', (req, res) => {
   db.prepare('INSERT INTO conversation_participants (conversation_id, user_id) VALUES (?, ?)').run(id, req.user.id);
   db.prepare('INSERT INTO conversation_participants (conversation_id, user_id) VALUES (?, ?)').run(id, userId);
   const conv = db.prepare('SELECT * FROM conversations WHERE id = ?').get(id);
-  const otherUser = db.prepare('SELECT id, username, display_name, avatar_url FROM users WHERE id = ?').get(userId);
+  const otherUser = db.prepare('SELECT id, username, display_name, avatar_url, is_online, last_seen FROM users WHERE id = ?').get(userId);
   res.status(201).json({ conversation: conv, other_user: otherUser });
 });
 
@@ -74,7 +74,7 @@ router.get('/:id', (req, res) => {
   const conv = db.prepare('SELECT * FROM conversations WHERE id = ?').get(req.params.id);
   if (!conv) return res.status(404).json({ error: 'Conversation not found' });
   const otherId = db.prepare('SELECT user_id FROM conversation_participants WHERE conversation_id = ? AND user_id != ?').get(req.params.id, req.user.id)?.user_id;
-  const other_user = otherId ? db.prepare('SELECT id, username, display_name, avatar_url FROM users WHERE id = ?').get(otherId) : null;
+  const other_user = otherId ? db.prepare('SELECT id, username, display_name, avatar_url, is_online, last_seen FROM users WHERE id = ?').get(otherId) : null;
   res.json({ ...conv, other_user });
 });
 
